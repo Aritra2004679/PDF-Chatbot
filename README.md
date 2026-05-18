@@ -1,226 +1,428 @@
-# 📘 NoteBot Pro – AI-Powered PDF Chatbot
+# 📘 Conversational PDF Reader RAG Chatbot
 
-An intelligent PDF chatbot built using **Retrieval-Augmented Generation (RAG), Vector Search, and Large Language Models (LLMs)** to answer questions directly from your uploaded notes.
+An intelligent AI-powered conversational chatbot built using **Retrieval-Augmented Generation (RAG), FAISS Vector Search, Groq LLM API, and PostgreSQL-based Medium-Term Memory**.
 
----
+This chatbot can answer questions from uploaded PDF documents while maintaining contextual conversations using stored chat history.
 
-## 🚀 Features
+The project is designed with a scalable architecture and future integration plans for:
 
-* 📄 Upload and chat with PDF documents
-* 🔍 Semantic search using **FAISS vector database**
-* 🤖 RAG (Retrieval-Augmented Generation) using **Groq LLaMA API**
-* 🧠 Context-aware answer generation
-* ⚡ Fast inference with Groq API
-* 💬 Chat-based UI using **Streamlit**
-* 🔐 Secure API handling using `.env`
-* 🧩 Modular and scalable architecture
+- Hybrid Search
+- Re-ranking Pipelines
+- RAG Evaluation Frameworks
+- Advanced Retrieval Optimization
+- Long-Term Conversational Memory
 
 ---
 
-## 🧠 How It Works
+# 🚀 Features
 
-1. User uploads a PDF
-2. Text is extracted using pdfplumber
+## ✅ Current Features
+
+- 📄 Upload and chat with PDF documents
+- 💬 Conversational chatbot interface
+- 🧠 Medium-term conversational memory
+- 🗂️ PostgreSQL chat history storage
+- 🔍 Semantic search using FAISS vector database
+- 🤖 Retrieval-Augmented Generation (RAG)
+- ⚡ Fast inference using Groq LLaMA API
+- 🔐 Secure API management using `.env`
+- 🧩 Modular and scalable architecture
+- 💬 Interactive Streamlit UI
+
+---
+
+## 🚀 Planned Future Features
+
+- 🔀 Hybrid Search (Dense + Sparse Retrieval)
+- 🎯 Re-ranking using Cross-Encoder Models
+- 📊 RAG Evaluation Metrics
+- 🧠 Long-term Memory Systems
+- 🌐 Web Search Integration
+- 📚 Multi-document Retrieval
+- ⚡ Streaming Responses
+- 🗃️ Persistent Vector Databases
+- 📄 PDF Highlighting
+- 🔎 Query Expansion & Retrieval Optimization
+
+---
+
+# 🧠 How It Works
+
+1. User uploads a PDF document
+2. Text is extracted from the document
 3. Text is split into chunks
-4. Chunks are converted into embeddings
-5. Stored in FAISS vector database
-6. User enters a query
-7. Relevant chunks are retrieved
-8. LLM generates answer using RAG
-9. Response is displayed in chat UI
+4. Embeddings are generated
+5. Embeddings are stored in FAISS vector database
+6. User asks a question
+7. Retriever fetches relevant chunks
+8. Previous conversation history is fetched from PostgreSQL
+9. LLM generates context-aware responses
+10. Chat history is stored back into PostgreSQL
 
 ---
 
-## 🏗️ Architecture
+# 🏗️ Architecture
 
-```
-PDF → Text Extraction → Chunking → Embeddings → FAISS → Retrieval → LLM → Answer
+```text
+                 ┌────────────────────┐
+                 │    User Uploads    │
+                 │      PDF File      │
+                 └─────────┬──────────┘
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │   PDF Processing    │
+                │  Text Extraction    │
+                └─────────┬───────────┘
+                          │
+                          ▼
+                ┌─────────────────────┐
+                │   Text Chunking     │
+                └─────────┬───────────┘
+                          │
+                          ▼
+                ┌─────────────────────┐
+                │ Embedding Generation│
+                └─────────┬───────────┘
+                          │
+                          ▼
+                ┌─────────────────────┐
+                │   FAISS Vector DB   │
+                └─────────┬───────────┘
+                          │
+          ┌───────────────┴────────────────┐
+          │                                │
+          ▼                                ▼
+ ┌─────────────────┐              ┌──────────────────┐
+ │ User Query      │              │ PostgreSQL Memory│
+ │ Conversational  │              │ Chat History     │
+ └────────┬────────┘              └────────┬─────────┘
+          │                                 │
+          └──────────────┬──────────────────┘
+                         ▼
+               ┌─────────────────────┐
+               │   Retriever + RAG   │
+               └─────────┬───────────┘
+                         ▼
+               ┌─────────────────────┐
+               │      Groq LLM       │
+               └─────────┬───────────┘
+                         ▼
+               ┌─────────────────────┐
+               │  AI Generated Reply │
+               └─────────────────────┘
 ```
 
 ---
 
-## 🧰 Tech Stack
+# 🧰 Tech Stack
 
-### Backend
+## Backend & AI
 
-* Python
-* Streamlit
-* LangChain
-* FAISS
-* Sentence Transformers
-* Groq LLaMA (LLM API)
-* pdfplumber
+- Python
+- Streamlit
+- LangChain
+- FAISS
+- Sentence Transformers
+- Groq LLaMA API
+- PostgreSQL
+- psycopg2
+- pdfplumber
 
 ---
 
-## 📂 Project Structure
+# 📂 Project Structure
 
-```
-notebot-pro/
+```text
+ChatBotProject/
 │
-├── app.py            # Streamlit UI
-├── embeddings.py     # Embedding model
-├── retriever.py      # FAISS vector store
-├── llm.py            # Groq LLM integration
-├── utils.py          # PDF processing & chunking
+├── app.py              # Main Streamlit application
+├── db.py               # PostgreSQL memory handling
+├── embeddings.py       # Embedding generation
+├── llm.py              # Groq LLM integration
+├── retriever.py        # Retrieval pipeline using FAISS
+├── utils.py            # PDF processing and chunking
+├── test_memory.py      # PostgreSQL memory testing
 │
-├── requirements.txt  # Dependencies
-├── README.md         # Documentation
+├── requirements.txt    # Project dependencies
+├── README.md           # Documentation
+├── .env                # Environment variables
 └── .gitignore
 ```
 
 ---
 
-## ⚙️ Setup Instructions
+# ⚙️ Setup Instructions
 
-### 🔹 1. Clone the repository
+## 🔹 1. Clone the Repository
 
-```
-git clone https://github.com/your-username/notebot-pro.git
-cd notebot-pro
+```bash
+git clone https://github.com/your-username/chatbot-project.git
+
+cd chatbot-project
 ```
 
 ---
 
-### 🔹 2. Create virtual environment
+## 🔹 2. Create Virtual Environment
 
-```
+### Windows
+
+```bash
 python -m venv venv
-venv\Scripts\activate      # Windows
-source venv/bin/activate   # Mac/Linux
+
+venv\Scripts\activate
+```
+
+### Mac/Linux
+
+```bash
+python3 -m venv venv
+
+source venv/bin/activate
 ```
 
 ---
 
-### 🔹 3. Install dependencies
+## 🔹 3. Install Dependencies
 
-```
+```bash
 pip install -r requirements.txt
 ```
 
 ---
 
-### 🔹 4. Setup environment variables
+# 🛢️ PostgreSQL Setup
 
-Create a `.env` file:
+## 🔹 4. Install PostgreSQL
 
-```
-GROQ_API_KEY=your_api_key_here
+Download PostgreSQL from:
+
+https://www.postgresql.org/download/
+
+---
+
+## 🔹 5. Create Database
+
+Open PostgreSQL terminal and run:
+
+```sql
+CREATE DATABASE chatbot_memory;
 ```
 
 ---
 
-### 🔹 5. Run the application
+## 🔹 6. Configure Environment Variables
 
+Create a `.env` file in the project root directory:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+
+DB_NAME=chatbot_memory
+DB_USER=postgres
+DB_PASSWORD=your_password
+DB_HOST=localhost
+DB_PORT=5432
 ```
+
+---
+
+# ▶️ Run the Application
+
+```bash
 streamlit run app.py
 ```
 
 ---
 
-## 🧪 Usage
+# 🧪 Test PostgreSQL Memory
 
-1. Upload a PDF file
-2. Ask any question from your notes
-3. Get instant AI-generated answers
-
----
-
-## 📌 Example
-
-**Input:**
-
-```
-What is a linked list?
-```
-
-**Output:**
-
-```
-A linked list is a linear data structure where elements are stored in nodes...
+```bash
+python test_memory.py
 ```
 
 ---
 
-## 🔐 Security
+# 💬 Usage
 
-* API keys are stored securely using `.env`
-* `.env` is excluded via `.gitignore`
-
----
-
-## 🧠 Key Concepts Used
-
-* Retrieval-Augmented Generation (RAG)
-* Vector similarity search
-* Embedding models
-* Prompt engineering
-* LLM inference optimization
+1. Launch the Streamlit application
+2. Upload a PDF document
+3. Ask questions conversationally
+4. Chatbot retrieves relevant document context
+5. Previous chat history is remembered
+6. AI generates contextual responses
 
 ---
 
-## 🚀 Deployment
+# 📌 Example Conversation
 
-### Streamlit Cloud
+## User
 
-1. Push code to GitHub
-2. Go to https://share.streamlit.io
-3. Select your repository
-4. Add environment variable:
-
-   * `GROQ_API_KEY`
-
----
-
-### Render / Other Platforms
-
+```text
+What is machine learning?
 ```
+
+## Chatbot
+
+```text
+Machine learning is a subset of artificial intelligence that enables systems to learn from data automatically.
+```
+
+---
+
+## User
+
+```text
+Can you summarize it in one line?
+```
+
+## Chatbot
+
+```text
+Machine learning allows computers to learn patterns from data.
+```
+
+The chatbot remembers previous conversational context through PostgreSQL-based medium-term memory.
+
+---
+
+# 🧠 Key Concepts Used
+
+## Retrieval & Search
+
+- Retrieval-Augmented Generation (RAG)
+- Semantic Search
+- Vector Similarity Search
+- Embedding Models
+
+---
+
+## Conversational AI
+
+- Context-Aware Response Generation
+- Conversational Memory
+- Medium-Term Memory
+- Chat History Retrieval
+
+---
+
+## Planned Advanced RAG Techniques
+
+- Hybrid Search
+- Re-ranking Pipelines
+- Retrieval Optimization
+- Query Expansion
+- RAG Evaluation Metrics
+- Cross-Encoder Re-ranking
+- Long-Term Memory
+
+---
+
+# 🔐 Security
+
+- API keys stored securely using `.env`
+- Database credentials hidden from source code
+- `.env` excluded using `.gitignore`
+
+---
+
+# 🚀 Deployment
+
+## Streamlit Cloud
+
+1. Push project to GitHub
+2. Open Streamlit Cloud
+3. Deploy repository
+4. Add environment variables
+
+---
+
+## Local Deployment
+
+```bash
 streamlit run app.py
 ```
 
 ---
 
-## 🎯 Future Improvements
+# 📊 Future Roadmap
 
-* ✨ Streaming responses (typing effect like ChatGPT)
-* 📄 Highlight answers inside PDF
-* 📚 Multi-document support
-* 🔎 Better ranking (re-ranking models)
-* 💾 Persistent vector database
+## 🔹 Retrieval Improvements
+
+- Hybrid Dense + Sparse Retrieval
+- BM25 Integration
+- Cross-Encoder Re-ranking
+- Metadata Filtering
+
+---
+
+## 🔹 Memory Enhancements
+
+- Long-Term Memory
+- Session-Based Memory
+- Memory Summarization
 
 ---
 
-## ⚠️ Limitations
+## 🔹 Evaluation & Monitoring
 
-* Answers depend on document quality
-* No persistent storage yet
-* Single document processing
+- RAGAS Evaluation
+- Faithfulness Metrics
+- Hallucination Detection
+- Retrieval Precision Metrics
 
 ---
-## 👨‍💻 Author
+
+## 🔹 User Experience
+
+- Streaming Responses
+- Chat Export
+- PDF Highlighting
+- Multi-PDF Support
+
+---
+
+# ⚠️ Limitations
+
+- Response quality depends on PDF quality
+- PostgreSQL setup required for memory
+- Large PDFs may increase retrieval latency
+- Optimized mainly for text-based PDFs
+
+---
+
+# 🧹 .gitignore
+
+Create a `.gitignore` file:
+
+```gitignore
+.env
+__pycache__/
+*.pyc
+venv/
+.faiss/
+```
+
+---
+
+# 👨‍💻 Author
 
 **Aritra Chakraborty**
 
 ---
 
-## ⭐ Support
+# ⭐ Support
 
 If you like this project, give it a ⭐ on GitHub!
 
 ---
 
-## 📌 Important Notes
+# 📌 Important Notes
 
-* Do NOT upload `.env` file to GitHub
-* Always keep API keys private
-
-Create a `.gitignore` file:
-
-```
-.env
-__pycache__/
-```
+- Never upload `.env` file to GitHub
+- Keep API keys and database credentials private
+- Ensure PostgreSQL service is running before launching the chatbot
+- Activate the virtual environment before running the application
 
 ---
-
-

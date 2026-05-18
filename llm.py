@@ -1,43 +1,69 @@
 from groq import Groq
-import os
 from dotenv import load_dotenv
+import os
 
-# Load .env variables
-load_dotenv("API.env")
+# Load environment variables
+load_dotenv()
 
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+# Initialize Groq client
+client = Groq(
+    api_key=os.getenv("GROQ_API_KEY")
+)
 
-def generate_answer(query, context):
+def generate_answer(query, context, chat_history):
+
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "You are an intelligent PDF assistant. "
+                "Answer ONLY from the provided PDF context. "
+                "If the answer is not available in the PDF, say "
+                "'I could not find this in the uploaded PDF.'"
+            )
+        }
+    ]
+
+    # Add previous conversation history properly
+    for role, message in chat_history:
+
+        if role == "user":
+            messages.append({
+                "role": "user",
+                "content": message
+            })
+
+        elif role == "assistant":
+            messages.append({
+                "role": "assistant",
+                "content": message
+            })
+
+    # Current query + retrieved context
     prompt = f"""
-You are a helpful AI assistant.
-
-Use the context below to answer the question clearly and concisely.
-If the answer is partially available, explain it properly.
-If not present, say "I don't know".
-
 Context:
 {context}
 
 Question:
 {query}
 
-Answer:
+Answer conversationally and clearly.
 """
+
+    messages.append({
+        "role": "user",
+        "content": prompt
+    })
 
     try:
         response = client.chat.completions.create(
             model="llama-3.1-8b-instant",
-            messages=[{"role": "user", "content": prompt}],
+            messages=messages,
             temperature=0.3,
-            max_tokens=300
+            max_tokens=500
         )
 
-        answer = response.choices[0].message.content.strip()
-
-        if not answer:
-            return "⚠️ No response generated. Try rephrasing."
-
-        return answer
+        return response.choices[0].message.content
 
     except Exception as e:
-        return f"❌ Error: {str(e)}"
+        return f"Error: {str(e)}"
