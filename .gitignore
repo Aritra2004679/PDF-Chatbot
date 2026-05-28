@@ -1,25 +1,45 @@
 # Environment variables
+
 .env
-.env
+
 # Python cache
-__pycache__/
+
+**pycache**/
 *.pyc
 *.pyo
 
 # Virtual environment
+
 venv/
 env/
 
 # IDE files
+
 .vscode/
 .idea/
 
 # OS files
+
 .DS_Store
 Thumbs.db
 
 # Streamlit cache
+
 .streamlit/
 
 # Logs
+
 *.log
+
+# Persistent memory storage
+
+memory_store/
+
+# Uploaded PDF files
+
+uploads/
+
+# FAISS generated files
+
+*.index
+*.pkl

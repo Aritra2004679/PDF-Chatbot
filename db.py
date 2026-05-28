@@ -12,26 +12,18 @@ cursor = conn.cursor()
 print("Database connected successfully!")
 
 # Save Chat
-def save_chat(session_id, user_message, bot_response, chat_title):
-    query = """
-    INSERT INTO chat_memory(
-        session_id,
-        user_message,
-        bot_response,
-        chat_title
-    )
-    VALUES(%s, %s, %s, %s)
-    """
+def save_chat(session_id,user_message,bot_response,chat_title,pdf_name):
     cursor.execute(
-        query,
+        """
+        INSERT INTO chat_memory
+        (session_id,user_message,bot_response,chat_title,pdf_name)
+        VALUES (%s, %s, %s, %s, %s)
+        """,
         (
-            session_id,
-            user_message,
-            bot_response,
-            chat_title
-        )
+            session_id,user_message,bot_response,chat_title,pdf_name)
     )
     conn.commit()
+
 # Load Chat History
 def load_chat_history(session_id):
     query = """
@@ -45,10 +37,31 @@ def load_chat_history(session_id):
 
 # Load All Conversations
 def load_all_sessions():
+
     query = """
-    SELECT DISTINCT session_id, chat_title
+    SELECT session_id, MIN(chat_title)
     FROM chat_memory
+    GROUP BY session_id
     ORDER BY session_id DESC
     """
+
     cursor.execute(query)
+
     return cursor.fetchall()
+
+# Delete One Chat Session
+def delete_chat_session(session_id):
+    query = """
+    DELETE FROM chat_memory
+    WHERE session_id = %s
+    """
+    cursor.execute(query, (session_id,))
+    conn.commit()
+
+# Delete All Chats
+def delete_all_chats():
+    query = """
+    DELETE FROM chat_memory
+    """
+    cursor.execute(query)
+    conn.commit()
